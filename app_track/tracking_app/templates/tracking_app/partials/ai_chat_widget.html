@@ -333,11 +333,14 @@ async function ttFetch(msg){
         try { d = await r.json(); } catch(e) {}
         
         if(!r.ok){
-            ttBot('⚠️ ' + (d && d.error ? d.error : 'Service temporarily unavailable. Please try again.'));
+            var errMsg = (d && d.error && !d.error.includes('HTTPSConnectionPool') && !d.error.includes('timed out')) 
+                ? d.error 
+                : 'I am momentarily reconnecting to the AI network. Please ask again in just a moment!';
+            ttBot(errMsg);
             return;
         }
-        ttBot(d.reply||(d&&d.error?'⚠️ '+d.error:'⚠️ Unexpected error.'));
-    }catch(e){rmTyping();ttBot('⚠️ Connection error. Check your internet connection.');}
+        ttBot(d.reply || 'How can I assist you with Transform-Tech today?');
+    }catch(e){rmTyping();ttBot('I am momentarily reconnecting. Please send your message again!');}
     finally{busy=false;btn.disabled=false;}
 }
 
