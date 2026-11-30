@@ -36,7 +36,7 @@ def search_company_news(company_name):
     """
     Uses SerpAPI to search for recent news about a company.
     """
-    api_key = os.environ.get('SERP_API_KEY')
+    api_key = os.environ.get('SERP_API_KEY') or os.environ.get('SERP_APT_KEY')
     if not api_key:
         logger.warning("SERP_API_KEY not found — skipping live news search.")
         return None

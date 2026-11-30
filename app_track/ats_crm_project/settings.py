@@ -250,7 +250,7 @@ GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', os.getenv('OPENAI_API_KEY', ''))
 
 # ── SerpAPI (Google Maps Lead Scraper) ────────────────────────
 # Sign up at https://serpapi.com — free tier: 100 searches/month
-SERP_API_KEY = os.getenv('SERP_API_KEY', '')
+SERP_API_KEY = os.getenv('SERP_API_KEY') or os.getenv('SERP_APT_KEY', '')
 
 
 # ── Celery Configuration ──────────────────────────────────────
