@@ -19,43 +19,29 @@
         <div class="hero-cine-text">
             <div class="announce-chip">
                 <span class="chip-pulse"></span>
-                <span class="chip-text">New — AI Matching v3.0 just launched</span>
-                <i class='bx bx-arrow-back chip-arrow'></i>
+                <span class="chip-text">Now accepting founding pilot customers</span>
             </div>
 
-
             <h1 class="cine-h1">
-                Run your entire business on a<br>
-                <span class="animated-gradient-text">single, unified<br>operating system.</span>
+                Recruiting, sales, and IT support.<br>
+                <span class="animated-gradient-text">One system.</span>
             </h1>
 
             <p class="cine-sub">
-                Transform-Tech is the unified Business Operating System. Sales, Recruiting, and IT Support—finally living in one intelligent platform. Built for mid-market teams tired of SaaS fragmentation.
+                Transform-Tech replaces your ATS, CRM, outreach tool, and helpdesk with one platform built for staffing agencies and IT services firms. One login, one database, and AI matching that ranks candidates against every open role.
             </p>
 
-
             <div class="cine-actions">
-                <a href="{% url 'login' %}" class="btn-cine-primary">
+                <a href="{% url 'lead-qualification-form' %}" class="btn-cine-primary">
                     <i class='bx bx-calendar-check'></i>
-                    Book a Demo
+                    Book a 30-Minute Demo
                 </a>
                 <a href="{% url 'register' %}" class="btn-cine-ghost">
-                    Start Free →
+                    Start a Free Pilot →
                 </a>
             </div>
 
-            <div class="trust-proof" style="display: flex; align-items: center; gap: 16px; margin-top: 32px;">
-                <div class="trust-stars" style="color: #f59e0b; font-size: 1.1rem; display: flex; gap: 4px;">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star-half-alt"></i>
-                </div>
-                <div class="trust-text">
-                    <span class="trust-num" style="font-weight: 700; color: var(--text-white);">4.9/5</span> by 200+ enterprise teams
-                </div>
-            </div>
+            <p class="hero-microcopy">No credit card &middot; Founder-led onboarding &middot; Cancel anytime</p>
         </div>
 
         <!-- Right Column: Screenshot Mockup -->
@@ -75,25 +61,23 @@
 
             <!-- Floating cards -->
             <div class="float-card float-card-1">
-                <div class="fc-icon fc-icon-green"><i class='bx bx-trending-up'></i></div>
+                <div class="fc-icon fc-icon-green"><i class='bx bx-data'></i></div>
                 <div class="fc-content">
-                    <div class="fc-num">+40%</div>
-                    <div class="fc-label">Faster Hiring</div>
+                    <div class="fc-label">One shared database</div>
                 </div>
             </div>
 
             <div class="float-card float-card-2">
                 <div class="fc-icon fc-icon-purple"><i class='bx bx-brain'></i></div>
                 <div class="fc-content">
-                    <div class="fc-num">94%</div>
-                    <div class="fc-label">AI Match Score</div>
+                    <div class="fc-label">Match reasons, not just scores</div>
                 </div>
             </div>
 
             <div class="float-card float-card-3">
                 <div class="fc-icon fc-icon-blue"><i class='bx bx-shield-quarter'></i></div>
                 <div class="fc-content">
-                    <div class="fc-label">SOC2 Certified</div>
+                    <div class="fc-label">Security-First Setup</div>
                 </div>
             </div>
         </div>
@@ -102,17 +86,17 @@
     <!-- Trust logos strip -->
     <div class="trust-strip-wrap">
         <div class="container">
-            <p class="trust-strip-label">TRUSTED BY ENTERPRISE TEAMS WORLDWIDE</p>
+            <p class="trust-strip-label">HOW WE WORK WITH YOU</p>
             <div class="trust-strip-logos">
-                <div class="trust-logo-chip"><i class='bx bx-cloud'></i> AWS Certified</div>
+                <div class="trust-logo-chip"><i class='bx bx-cloud'></i> AWS / GCP / Azure</div>
                 <div class="tsl-divider"></div>
-                <div class="trust-logo-chip"><i class='bx bx-lock-alt'></i> SOC2 Type II</div>
+                <div class="trust-logo-chip"><i class='bx bx-lock-alt'></i> Encrypted in Transit &amp; at Rest</div>
                 <div class="tsl-divider"></div>
-                <div class="trust-logo-chip"><i class='bx bx-shield-quarter'></i> HIPAA Ready</div>
+                <div class="trust-logo-chip"><i class='bx bx-export'></i> Export Your Data Anytime</div>
                 <div class="tsl-divider"></div>
-                <div class="trust-logo-chip"><i class='bx bx-badge-check'></i> GDPR Compliant</div>
+                <div class="trust-logo-chip"><i class='bx bx-calendar'></i> Month-to-Month Plans</div>
                 <div class="tsl-divider"></div>
-                <div class="trust-logo-chip"><i class='bx bx-globe'></i> 24/7 Global SLA</div>
+                <div class="trust-logo-chip"><i class='bx bx-user-voice'></i> Direct Founder Access</div>
             </div>
         </div>
     </div>
@@ -121,30 +105,39 @@
 <!-- ═══════════════════════════════════════════════════════════
      ANIMATED COUNTER STRIP
      ═══════════════════════════════════════════════════════════ -->
-<section class="counter-strip-section">
-    <div class="container counter-strip-grid">
-        <div class="counter-item">
-            <div class="counter-num" data-count="7" data-suffix="">7</div>
-            <div class="counter-label">Service Verticals</div>
-            <div class="counter-sub">All unified in one platform</div>
+<section class="tt-audience" aria-labelledby="tt-audience-title">
+    <div class="container">
+        <h2 id="tt-audience-title" class="tt-audience-title">Built for teams that place people and support systems</h2>
+        <ul class="tt-audience-list">
+            <li><i class='bx bx-group' aria-hidden="true"></i> Staffing &amp; recruiting agencies, 10&ndash;150 people</li>
+            <li><i class='bx bx-server' aria-hidden="true"></i> IT services firms and MSPs</li>
+            <li><i class='bx bx-git-merge' aria-hidden="true"></i> Agencies running both recruiting and client delivery</li>
+        </ul>
+    </div>
+</section>
+
+<section class="tt-section" aria-labelledby="tt-problem-title">
+    <div class="container tt-two-col">
+        <div class="tt-col">
+            <p class="tt-eyebrow">The problem</p>
+            <h2 id="tt-problem-title" class="tt-h2">Your team spends hours copying data between tools</h2>
+            <p class="tt-lead">Most agencies run on 4&ndash;6 tools that don&apos;t share data: an ATS for candidates, a CRM for clients, a separate outreach tool, a helpdesk for tickets, and spreadsheets to connect all of it.</p>
+            <ul class="tt-list tt-list-x">
+                <li>Recruiters re-enter the same candidate data in multiple places</li>
+                <li>Sales can&apos;t see which clients have open roles or open tickets</li>
+                <li>Managers can&apos;t get one accurate pipeline report</li>
+                <li>You pay for several subscriptions and still have gaps</li>
+            </ul>
         </div>
-        <div class="counter-div"></div>
-        <div class="counter-item">
-            <div class="counter-num" data-count="40" data-suffix="%">40%</div>
-            <div class="counter-label">Faster Hiring</div>
-            <div class="counter-sub">Average time-to-fill reduction</div>
-        </div>
-        <div class="counter-div"></div>
-        <div class="counter-item">
-            <div class="counter-num" data-count="94" data-suffix="%">94%</div>
-            <div class="counter-label">AI Match Accuracy</div>
-            <div class="counter-sub">NLP cosine similarity scoring</div>
-        </div>
-        <div class="counter-div"></div>
-        <div class="counter-item">
-            <div class="counter-num" data-count="200" data-suffix="+">200+</div>
-            <div class="counter-label">Enterprise Teams</div>
-            <div class="counter-sub">Active clients globally</div>
+        <div class="tt-col tt-card">
+            <p class="tt-eyebrow">The fix</p>
+            <h3 class="tt-h3">One record for every candidate, client, and ticket</h3>
+            <p class="tt-lead">When a candidate applies, a deal moves, or a ticket opens, everyone who needs to see it sees it, with no exports and no syncing.</p>
+            <ul class="tt-replace">
+                <li><span>ATS</span><i class='bx bx-right-arrow-alt' aria-label="replaced by"></i><strong>Transform-Tech Recruit</strong></li>
+                <li><span>CRM + outreach</span><i class='bx bx-right-arrow-alt' aria-label="replaced by"></i><strong>Transform-Tech Sales</strong></li>
+                <li><span>Helpdesk</span><i class='bx bx-right-arrow-alt' aria-label="replaced by"></i><strong>Transform-Tech Support</strong></li>
+            </ul>
         </div>
     </div>
 </section>
@@ -189,16 +182,16 @@
             <div class="bp-card bp-cyber" data-reveal data-delay="50">
                 <div class="bp-top-bar">
                     <div class="bp-icon-circle bp-ic-cyber"><i class='bx bx-shield-quarter'></i></div>
-                    <span class="bp-badge">SOC2</span>
+                    <span class="bp-badge">AUDIT PREP</span>
                 </div>
                 <h3 class="bp-title">Cybersecurity & Compliance</h3>
-                <p class="bp-desc">Military-grade AES-256 encryption, SOC2 & HIPAA audits, zero-trust architecture, and real-time threat monitoring.</p>
+                <p class="bp-desc">AES-256 encryption, zero-trust access, threat monitoring, and role-based access so people only see what they need.</p>
                 <div class="bp-pills">
-                    <span class="bp-pill">SOC2 Ready</span>
+                    <span class="bp-pill">Role-Based Access</span>
                     <span class="bp-pill">Zero-Trust</span>
                     <span class="bp-pill">AES-256</span>
                 </div>
-                <a href="{% url 'login' %}" class="bp-cta">Book Consultation <i class='bx bx-arrow-back' style="transform:rotate(180deg)"></i></a>
+                <a href="{% url 'lead-qualification-form' %}" class="bp-cta">Book Consultation <i class='bx bx-arrow-back' style="transform:rotate(180deg)"></i></a>
                 <div class="bp-bg-glow bp-glow-cyber"></div>
             </div>
 
@@ -281,7 +274,7 @@
                         </div>
                         <h3 class="bp-title">IT Management as a Service</h3>
                         <p class="bp-desc">We become your IT department — infrastructure, cloud migration across AWS/GCP/Azure, CI/CD, 24/7 monitoring, incident response, and dedicated DevOps engineers.</p>
-                        <a href="{% url 'login' %}" class="bp-cta" style="color: #06b6d4;">Book IT Consultation <i class='bx bx-arrow-back' style="transform:rotate(180deg)"></i></a>
+                        <a href="{% url 'lead-qualification-form' %}" class="bp-cta" style="color: #06b6d4;">Book IT Consultation <i class='bx bx-arrow-back' style="transform:rotate(180deg)"></i></a>
                     </div>
                     <div class="bp-itops-capabilities">
                         <div class="itops-cap"><i class='bx bx-cloud'></i><span>Cloud Migration</span></div>
@@ -316,7 +309,7 @@
                 <ul class="showcase-checklist">
                     <li>
                         <div class="sc-check"><i class='bx bx-brain'></i></div>
-                        <div><strong>AI Resume Parsing</strong><span>NLP cosine similarity match scoring up to 94%</span></div>
+                        <div><strong>AI Resume Parsing</strong><span>Ranked matches with the reasons behind each score</span></div>
                     </li>
                     <li>
                         <div class="sc-check"><i class='bx bx-video'></i></div>
@@ -339,7 +332,7 @@
                     <div class="sf-glow"></div>
                     <div class="sf-badge sf-badge-top">
                         <i class='bx bx-brain' style="color:#8b5cf6;"></i>
-                        <span>94% Match Score</span>
+                        <span>Match Reasons Shown</span>
                     </div>
                 </div>
             </div>
@@ -411,7 +404,7 @@
                     <div class="sf-glow sf-glow-cyan"></div>
                     <div class="sf-badge sf-badge-bottom">
                         <i class='bx bx-trending-up' style="color:#10b981;"></i>
-                        <span>+40% Close Rate</span>
+                        <span>Deals Linked to Roles</span>
                     </div>
                 </div>
             </div>
@@ -665,11 +658,11 @@
             <div class="showcase-col-text">
                 <div class="label-tag label-red">ENTERPRISE SECURITY</div>
                 <h2 class="showcase-h2">Security Is the Foundation,<br>Not a Feature.</h2>
-                <p class="showcase-p">Every service we deliver is built on military-grade infrastructure. SOC2, HIPAA-ready, AES-256 encryption, zero-trust identity, and real-time threat monitoring come standard.</p>
+                <p class="showcase-p">Every service we deliver is built with security first. AES-256 encryption, zero-trust identity, and real-time threat monitoring come standard.</p>
                 <ul class="showcase-checklist">
                     <li>
                         <div class="sc-check sc-indigo"><i class='bx bx-shield-quarter'></i></div>
-                        <div><strong>SOC2 & HIPAA Ready</strong><span>Compliant from day one</span></div>
+                        <div><strong>Regular Backups</strong><span>Your data is backed up and exportable anytime</span></div>
                     </li>
                     <li>
                         <div class="sc-check sc-indigo"><i class='bx bx-radar'></i></div>
@@ -739,9 +732,9 @@
         <div class="marquee-belt">
             <span class="mi"><i class='bx bx-rocket'></i> AI Sales Engine</span>
             <span class="mi-dot">·</span>
-            <span class="mi"><i class='bx bx-shield-quarter'></i> SOC2 Compliant</span>
+            <span class="mi"><i class='bx bx-shield-quarter'></i> Role-Based Access</span>
             <span class="mi-dot">·</span>
-            <span class="mi"><i class='bx bx-brain'></i> 94% AI Match Score</span>
+            <span class="mi"><i class='bx bx-brain'></i> AI Candidate Matching</span>
             <span class="mi-dot">·</span>
             <span class="mi"><i class='bx bx-video'></i> Built-in Interviews</span>
             <span class="mi-dot">·</span>
@@ -758,9 +751,9 @@
             <!-- Duplicate for infinite loop -->
             <span class="mi"><i class='bx bx-rocket'></i> AI Sales Engine</span>
             <span class="mi-dot">·</span>
-            <span class="mi"><i class='bx bx-shield-quarter'></i> SOC2 Compliant</span>
+            <span class="mi"><i class='bx bx-shield-quarter'></i> Role-Based Access</span>
             <span class="mi-dot">·</span>
-            <span class="mi"><i class='bx bx-brain'></i> 94% AI Match Score</span>
+            <span class="mi"><i class='bx bx-brain'></i> AI Candidate Matching</span>
             <span class="mi-dot">·</span>
             <span class="mi"><i class='bx bx-video'></i> Built-in Interviews</span>
             <span class="mi-dot">·</span>
@@ -796,8 +789,8 @@
             </div>
             <div class="pillar-card" data-reveal data-delay="160">
                 <div class="pillar-icon pillar-red"><i class='bx bx-shield-quarter'></i></div>
-                <h4>Enterprise-Grade Security</h4>
-                <p>SOC2-ready, HIPAA-aligned, AES-256 encrypted, zero-trust. Built for enterprises that cannot afford data breaches.</p>
+                <h4>How We Protect Your Data</h4>
+                <p>Encrypted in transit and at rest, role-based access, regular backups, and you can export your data anytime.</p>
             </div>
             <div class="pillar-card" data-reveal data-delay="240">
                 <div class="pillar-icon pillar-green"><i class='bx bx-expand-alt'></i></div>
@@ -1058,29 +1051,153 @@
 <!-- ═══════════════════════════════════════════════════════════
      CINEMATIC CTA
      ═══════════════════════════════════════════════════════════ -->
+<section class="tt-section" aria-labelledby="tt-pilot-title">
+    <div class="container">
+        <p class="tt-eyebrow">How the pilot works</p>
+        <h2 id="tt-pilot-title" class="tt-h2">Start with a free pilot. Keep it only if it works.</h2>
+        <ol class="tt-steps">
+            <li><strong>Demo call (30 min)</strong><span>We look at your current tools and workflow.</span></li>
+            <li><strong>Setup (we do it)</strong><span>We import your candidates, clients, and open roles.</span></li>
+            <li><strong>Run it live</strong><span>Your team uses Transform-Tech on real work.</span></li>
+            <li><strong>Decide</strong><span>If it&apos;s not saving your team time, you walk away. No contract.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="tt-section" aria-labelledby="tt-founding-title">
+    <div class="container">
+        <div class="tt-card tt-founding">
+            <p class="tt-eyebrow">Founding program</p>
+            <h2 id="tt-founding-title" class="tt-h2">Become a founding customer</h2>
+            <p class="tt-lead">We&apos;re working closely with our first agencies and MSPs. Founding customers get locked-in pricing, direct access to the founder, and a say in what we build next.</p>
+            <a href="{% url 'lead-qualification-form' %}" class="btn-cine-primary tt-btn-block">Apply for Founding Pricing</a>
+        </div>
+    </div>
+</section>
+
+<section class="tt-section" aria-labelledby="tt-faq-title">
+    <div class="container tt-faq-wrap">
+        <p class="tt-eyebrow">FAQ</p>
+        <h2 id="tt-faq-title" class="tt-h2">Common questions</h2>
+        <div class="tt-faq">
+            <details>
+                <summary>Is this an ATS, a CRM, or a helpdesk?</summary>
+                <p>All three, in one platform with a shared database.</p>
+            </details>
+            <details>
+                <summary>Do I have to switch everything at once?</summary>
+                <p>No. Most teams start with recruiting or sales, then add the rest.</p>
+            </details>
+            <details>
+                <summary>Can you import our existing data?</summary>
+                <p>Yes. We handle the import from your current ATS, CRM, or spreadsheets during the pilot.</p>
+            </details>
+            <details>
+                <summary>How does AI matching work?</summary>
+                <p>It compares candidate profiles against a role&apos;s requirements and ranks them, showing the reasons behind each match. Recruiters always make the final call.</p>
+            </details>
+            <details>
+                <summary>What does it cost?</summary>
+                <p>The pilot is free. After that, simple per-user pricing. Founding customers get a locked-in rate.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<style>
+.hero-microcopy { margin-top: 20px; font-size: 14px; color: var(--text-muted, #94a3b8); }
+.tt-audience { padding: 40px 0; border-top: 1px solid rgba(148,163,184,0.15); border-bottom: 1px solid rgba(148,163,184,0.15); }
+.tt-audience-title { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted, #94a3b8); text-align: center; margin: 0 0 20px; text-wrap: balance; }
+.tt-audience-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.tt-audience-list li { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.2); font-size: 15px; color: var(--text-white, #f8fafc); }
+.tt-audience-list i { color: #06b6d4; font-size: 18px; }
+.tt-section { padding: 72px 0; }
+.tt-two-col { display: flex; flex-direction: column; gap: 32px; }
+.tt-col { flex: 1; }
+.tt-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #06b6d4; margin: 0 0 12px; }
+.tt-h2 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; font-weight: 800; color: var(--text-white, #f8fafc); margin: 0 0 16px; text-wrap: balance; }
+.tt-h3 { font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--text-white, #f8fafc); margin: 0 0 12px; text-wrap: balance; }
+.tt-lead { font-size: 16px; line-height: 1.6; color: var(--text-muted, #94a3b8); margin: 0 0 20px; text-wrap: pretty; }
+.tt-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.tt-list li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.5; color: var(--text-white, #f8fafc); }
+.tt-list-x li::before { content: "\00d7"; position: absolute; left: 4px; top: -2px; font-size: 22px; color: #f87171; }
+.tt-card { padding: 28px 24px; border-radius: 20px; border: 1px solid rgba(148,163,184,0.2); background: rgba(99,102,241,0.06); }
+.tt-replace { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.tt-replace li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; background: rgba(15,23,42,0.4); font-size: 15px; }
+.tt-replace span { color: var(--text-muted, #94a3b8); text-decoration: line-through; }
+.tt-replace i { color: #06b6d4; font-size: 18px; }
+.tt-replace strong { color: var(--text-white, #f8fafc); }
+.tt-steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+.tt-steps li { counter-increment: step; display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 20px 64px; position: relative; border-radius: 16px; border: 1px solid rgba(148,163,184,0.2); }
+.tt-steps li::before { content: counter(step); position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #6366f1; color: #f8fafc; }
+.tt-steps strong { font-size: 17px; color: var(--text-white, #f8fafc); }
+.tt-steps span { font-size: 15px; line-height: 1.5; color: var(--text-muted, #94a3b8); }
+.tt-founding { text-align: left; }
+.tt-btn-block { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; }
+.tt-faq-wrap { max-width: 760px; }
+.tt-faq { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.tt-faq details { border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 0 18px; }
+.tt-faq summary { cursor: pointer; list-style: none; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 600; color: var(--text-white, #f8fafc); }
+.tt-faq summary::-webkit-details-marker { display: none; }
+.tt-faq summary::after { content: "+"; font-size: 22px; color: #06b6d4; flex-shrink: 0; }
+.tt-faq details[open] summary::after { content: "\2212"; }
+.tt-faq details p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--text-muted, #94a3b8); }
+.tt-sticky-cta { position: fixed; left: 16px; right: 88px; bottom: 16px; z-index: 50; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #6366f1; color: #f8fafc; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 10px 30px rgba(15,23,42,0.4); transform: translateY(140%); transition: transform 0.25s ease; }
+.tt-sticky-cta.is-visible { transform: translateY(0); }
+.light-theme .tt-h2, .light-theme .tt-h3, .light-theme .tt-list li, .light-theme .tt-replace strong, .light-theme .tt-steps strong, .light-theme .tt-faq summary, .light-theme .tt-audience-list li { color: #0f172a; }
+.light-theme .tt-lead, .light-theme .tt-steps span, .light-theme .tt-faq details p, .light-theme .tt-replace span { color: #475569; }
+.light-theme .tt-replace li { background: rgba(99,102,241,0.06); }
+@media (min-width: 768px) {
+    .tt-two-col { flex-direction: row; align-items: flex-start; gap: 48px; }
+    .tt-steps { grid-template-columns: repeat(2, 1fr); }
+    .tt-card { padding: 40px; }
+    .tt-sticky-cta { display: none; }
+}
+@media (max-width: 767px) {
+    .hero-cinematic .cine-actions { flex-direction: column; align-items: stretch; }
+    .hero-cinematic .btn-cine-primary { justify-content: center; min-height: 52px; }
+    .tt-btn-block { width: 100%; }
+    .hero-microcopy { padding-right: 72px; }
+}
+</style>
+
 <section class="cta-cinematic-section">
     <div class="cta-cine-glow-1"></div>
     <div class="cta-cine-glow-2"></div>
     <div class="container cta-cine-inner" data-reveal>
-        <div class="cta-cine-label">READY TO TRANSFORM?</div>
-        <h2 class="cta-cine-h2">Empower Your Vision.<br>Accelerate Your Growth.</h2>
-        <p class="cta-cine-p">One platform. Seven verticals. Zero vendor chaos. Book a 30-minute demo — we'll show you exactly how Transform-Tech consolidates your entire business stack.</p>
+        <div class="cta-cine-label">READY WHEN YOU ARE</div>
+        <h2 class="cta-cine-h2">Stop running your agency on five disconnected tools.</h2>
+        <p class="cta-cine-p">See how Transform-Tech fits your workflow in a 30-minute call.</p>
         <div class="cta-cine-actions">
-            <a href="{% url 'login' %}" class="btn-cine-primary btn-cta-large">
+            <a href="{% url 'lead-qualification-form' %}" class="btn-cine-primary btn-cta-large">
                 <i class='bx bx-calendar-check'></i>
-                Book Free Demo
+                Book a Demo
             </a>
             <a href="{% url 'register' %}" class="btn-cine-ghost btn-cta-large">
-                Get Free Audit →
+                Start a Free Pilot →
             </a>
         </div>
-        <p class="cta-cine-disclaimer">No credit card required · Setup in 10 minutes · Cancel anytime</p>
+        <p class="cta-cine-disclaimer">No credit card · Founder-led onboarding · Cancel anytime</p>
     </div>
 </section>
 
-        <p class="cta-cine-disclaimer">No credit card required · Setup in 10 minutes · Cancel anytime</p>
-    </div>
-</section>
+<a href="{% url 'lead-qualification-form' %}" class="tt-sticky-cta" id="tt-sticky-cta" aria-hidden="true" tabindex="-1">Book a Demo</a>
+
+<script>
+(function () {
+    var bar = document.getElementById('tt-sticky-cta');
+    if (!bar) return;
+    function onScroll() {
+        var y = Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop);
+        var show = y > 600;
+        bar.classList.toggle('is-visible', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.tabIndex = show ? 0 : -1;
+    }
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    onScroll();
+})();
+</script>
 
 <!-- ═══════════════════════════════════════════════════════════
      EMBEDDED STYLES + CANVAS PARTICLE JS
