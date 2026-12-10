@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{% block title %}Transform-Tech — The One Platform for IT, Recruitment, Security & Development{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/transform_tech_logo.svg' %}">
+    <link rel="shortcut icon" href="{% static 'images/transform_tech_logo.svg' %}">
 
     {% block meta %}
     <meta name="description" content="Transform-Tech is the unified Business Operating System founded by Jai Sukhwal. Manage sales, recruiting, cybersecurity, and IT ops — all in one AI-powered platform.">
@@ -147,6 +149,18 @@
        PREMIUM HOME — Exotic glassmorphic theme variables
        ══════════════════════════════════════════════════════════════ */
     :root {
+        --brand-primary: #00E5FF;
+        --apple-bg: #0a0a0a;
+        --apple-card-bg: #111111;
+        --apple-card-bg-hover: #161616;
+        --apple-border: #2a2a2a;
+        --apple-border-subtle: #1e1e1e;
+        --apple-text: rgba(255, 255, 255, 0.95);
+        --apple-text-secondary: rgba(255, 255, 255, 0.6);
+        --apple-text-muted: rgba(255, 255, 255, 0.38);
+        --apple-accent: #00E5FF;
+        --apple-input-bg: rgba(20, 20, 22, 0.7);
+        --apple-row-hover: rgba(255, 255, 255, 0.04);
         --card-bg: rgba(255, 255, 255, 0.03);
         --card-border: rgba(255, 255, 255, 0.06);
         --transition-theme: background 0.35s ease, background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
@@ -165,9 +179,21 @@
         --color-itops: #00a6fb;
         --bg-itops-tag: rgba(0, 166, 251, 0.08);
     }
-    [data-theme="light"] body {
+    [data-theme="light"], [data-theme="light"] body, html.light-theme, body.light-theme {
+        --apple-bg: #f0f2f5;
+        --apple-card-bg: #ffffff;
+        --apple-card-bg-hover: #f8f9fb;
+        --apple-border: #d1d5db;
+        --apple-border-subtle: #e5e7eb;
+        --apple-text: rgba(15, 23, 42, 0.92);
+        --apple-text-secondary: rgba(15, 23, 42, 0.65);
+        --apple-text-muted: rgba(15, 23, 42, 0.45);
+        --apple-accent: #0891b2;
+        --apple-input-bg: rgba(255, 255, 255, 0.9);
+        --apple-row-hover: rgba(0, 0, 0, 0.04);
         --card-bg: rgba(0, 0, 0, 0.02);
         --card-border: rgba(0, 0, 0, 0.08);
+        --nav-bg: rgba(255, 255, 255, 0.94);
         
         /* Service Colors for light background readability */
         --color-sales: #0891b2;
@@ -389,7 +415,12 @@
 <script>
     (function(){
         const saved = localStorage.getItem('theme') || 'dark';
-        if (saved === 'light') document.documentElement.classList.add('light-theme');
+        if (saved === 'light') {
+            document.documentElement.classList.add('light-theme');
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
     })();
 </script>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
@@ -427,6 +458,96 @@ html, body {
     box-sizing: border-box;
 }
 *, *::before, *::after { box-sizing: inherit; }
+
+/* Sticky navbar + mega-item layout + light-mode navbar contrast */
+.navbar {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000 !important;
+    background: var(--nav-bg, rgba(0, 0, 0, 0.85)) !important;
+}
+.mega-menu {
+    min-width: 340px;
+    padding: 24px;
+    gap: 32px;
+    background: var(--bg-elevated, #0d1117);
+}
+.mega-item {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.18s ease;
+}
+.mega-item:hover {
+    background: var(--bg-hover, rgba(255,255,255,0.05));
+}
+.mega-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.15rem;
+}
+.mega-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.mega-title {
+    color: var(--text-white, #fff);
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.2;
+}
+.mega-desc {
+    color: var(--text-gray, #94a3b8);
+    font-size: 0.74rem;
+    line-height: 1.3;
+}
+[data-theme="light"] .navbar, html.light-theme .navbar, body.light-theme .navbar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-bottom: 1px solid #d1d5db !important;
+}
+[data-theme="light"] .nav-links > li > a, html.light-theme .nav-links > li > a, body.light-theme .nav-links > li > a {
+    color: rgba(15, 23, 42, 0.9) !important;
+}
+[data-theme="light"] .nav-links > li:hover > a, html.light-theme .nav-links > li:hover > a, body.light-theme .nav-links > li:hover > a {
+    color: #0891b2 !important;
+}
+[data-theme="light"] .mega-menu, html.light-theme .mega-menu, body.light-theme .mega-menu {
+    background: #ffffff !important;
+    border-color: #0891b2 !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12) !important;
+}
+[data-theme="light"] .mobile-menu-btn {
+    border-color: rgba(15, 23, 42, 0.2);
+}
+[data-theme="light"] .mobile-menu-btn span {
+    background: #0f172a;
+}
+[data-theme="light"] .mobile-nav-drawer {
+    background: rgba(248, 250, 252, 0.98);
+}
+[data-theme="light"] .mobile-nav-drawer a {
+    color: rgba(15, 23, 42, 0.88);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .mobile-nav-close, [data-theme="light"] .mobile-drawer-brand {
+    color: #0f172a !important;
+}
+[data-theme="light"] .mobile-nav-section {
+    color: rgba(15, 23, 42, 0.45);
+}
+[data-theme="light"] .mobile-btn-outline {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.15) !important;
+}
 
 /* Hamburger button — hidden on desktop */
 .mobile-menu-btn {
@@ -568,7 +689,7 @@ html, body {
 
     /* Stabilize mobile navbar & remove backdrop-filter blur jitter on mobile Android */
     .navbar {
-        background: rgba(8, 9, 15, 0.98) !important;
+        background: var(--nav-bg, rgba(8, 9, 15, 0.98)) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         -webkit-transform: translate3d(0, 0, 0) !important;
@@ -638,7 +759,7 @@ html, body {
 <!-- ═══════════════════════════════════════════════════════════
      NAVIGATION
      ═══════════════════════════════════════════════════════════ -->
-<nav class="navbar border-bottom relative">
+<nav class="navbar border-bottom">
     <div class="container nav-content">
         <a href="{% url 'home' %}" class="logo font-mono" style="text-decoration: none; display: flex; align-items: center; gap: 12px; position: relative; z-index: 100;">
             {% include 'tracking_app/partials/new_logo.html' %}
@@ -712,8 +833,46 @@ html, body {
                         <a href="{% url 'industry-tech' %}" class="mega-item">
                             <div class="mega-icon" style="color: var(--color-dev); background: var(--bg-dev-tag);"><i class='bx bx-code-block'></i></div>
                             <div class="mega-text">
-                                <span class="mega-title">SaaS & Tech</span>
-                                <span class="mega-desc">Predict churn & automate</span>
+                                <span class="mega-title">SaaS &amp; Tech</span>
+                                <span class="mega-desc">Predict churn &amp; automate</span>
+                            </div>
+                        </a>
+                        <a href="{% url 'industry-health' %}" class="mega-item">
+                            <div class="mega-icon" style="color: var(--color-cyber); background: var(--bg-cyber-tag);"><i class='bx bx-plus-medical'></i></div>
+                            <div class="mega-text">
+                                <span class="mega-title">Healthcare Staffing</span>
+                                <span class="mega-desc">Credentialing &amp; locum shifts</span>
+                            </div>
+                        </a>
+                        <a href="{% url 'industry-exec' %}" class="mega-item">
+                            <div class="mega-icon" style="color: var(--color-dash); background: var(--bg-dash-tag);"><i class='bx bx-crown'></i></div>
+                            <div class="mega-text">
+                                <span class="mega-title">Executive Search</span>
+                                <span class="mega-desc">White-glove leadership hiring</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="mega-col">
+                        <span class="mega-header">BY ROLE</span>
+                        <a href="{% url 'role-agency' %}" class="mega-item">
+                            <div class="mega-icon" style="color: var(--color-sales); background: var(--bg-sales-tag);"><i class='bx bx-buildings'></i></div>
+                            <div class="mega-text">
+                                <span class="mega-title">For Staffing Agencies</span>
+                                <span class="mega-desc">CRM &amp; ATS in one workflow</span>
+                            </div>
+                        </a>
+                        <a href="{% url 'role-internal' %}" class="mega-item">
+                            <div class="mega-icon" style="color: var(--color-recruit); background: var(--bg-recruit-tag);"><i class='bx bx-user-pin'></i></div>
+                            <div class="mega-text">
+                                <span class="mega-title">For Internal Recruiters</span>
+                                <span class="mega-desc">Automated scheduling &amp; ranking</span>
+                            </div>
+                        </a>
+                        <a href="{% url 'role-manager' %}" class="mega-item">
+                            <div class="mega-icon" style="color: var(--color-itops); background: var(--bg-itops-tag);"><i class='bx bx-briefcase-alt-2'></i></div>
+                            <div class="mega-text">
+                                <span class="mega-title">For Hiring Managers</span>
+                                <span class="mega-desc">Review top candidates fast</span>
                             </div>
                         </a>
                     </div>
@@ -771,7 +930,7 @@ html, body {
                 <div class="mega-menu">
                     <div class="mega-col">
                         <span class="mega-header">TECHNICAL LIBRARIES</span>
-                        <a href="#blog-insights" class="mega-item">
+                        <a href="{% url 'public-blog' %}#latest-intelligence" class="mega-item">
                             <div class="mega-icon" style="color: var(--color-sales); background: var(--bg-sales-tag);"><i class='bx bx-grid-alt'></i></div>
                             <div class="mega-text">
                                 <span class="mega-title">Latest Insights Grid</span>
@@ -815,20 +974,21 @@ html, body {
 <!-- Mobile Nav Drawer -->
 <div class="mobile-nav-drawer" id="mobile-nav-drawer">
     <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
-    <div style="margin-bottom: 8px;">
-        <span style="font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -0.02em;">Transform-Tech</span>
+    <div style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; padding-right: 40px;">
+        <span class="mobile-drawer-brand" style="font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -0.02em;">Transform-Tech</span>
+        <button type="button" class="btn btn-primary btn-sm js-mobile-theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme" style="width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;"><i class="fas fa-moon js-mobile-theme-icon"></i></button>
     </div>
     <div class="mobile-nav-section">PLATFORM</div>
-    <a href="{% url 'public-ats' %}"><i class='bx bx-video'></i> ATS & Interview Suite</a>
+    <a href="{% url 'public-ats' %}"><i class='bx bx-video'></i> ATS &amp; Interview Suite</a>
     <a href="{% url 'public-crm' %}"><i class='bx bx-briefcase'></i> Client CRM Matrix</a>
     <a href="{% url 'public-ai' %}"><i class='bx bx-brain'></i> AI Resume Parsing</a>
     <a href="{% url 'public-workflow' %}"><i class='bx bx-git-merge'></i> Workflow Automation</a>
 
     <div class="mobile-nav-section">SERVICES</div>
-    <a href="#services"><i class='bx bx-rocket'></i> AI Sales Engine</a>
-    <a href="#services"><i class='bx bx-shield-quarter'></i> Cybersecurity</a>
-    <a href="#services"><i class='bx bx-code-block'></i> Web & App Dev</a>
-    <a href="#services"><i class='bx bx-server'></i> IT Operations</a>
+    <a href="{% url 'home' %}#services"><i class='bx bx-rocket'></i> AI Sales Engine</a>
+    <a href="{% url 'home' %}#services"><i class='bx bx-shield-quarter'></i> Cybersecurity</a>
+    <a href="{% url 'home' %}#services"><i class='bx bx-code-block'></i> Web &amp; App Dev</a>
+    <a href="{% url 'home' %}#services"><i class='bx bx-server'></i> IT Operations</a>
 
     <div class="mobile-nav-section">RESOURCES</div>
     <a href="{% url 'public-blog' %}"><i class='bx bx-book-open'></i> Articles & Guides</a>
@@ -887,10 +1047,10 @@ html, body {
 
         <div class="footer-col">
             <h4 class="font-mono text-white">SERVICES</h4>
-            <a href="#services">AI Sales & Outreach</a>
-            <a href="#services">Cybersecurity</a>
-            <a href="#services">Web & App Dev</a>
-            <a href="#services">IT Management</a>
+            <a href="{% url 'home' %}#services">AI Sales &amp; Outreach</a>
+            <a href="{% url 'home' %}#services">Cybersecurity</a>
+            <a href="{% url 'home' %}#services">Web &amp; App Dev</a>
+            <a href="{% url 'home' %}#services">IT Management</a>
         </div>
 
         <div class="footer-col">
@@ -1072,15 +1232,49 @@ html, body {
             setTimeout(function() { loader.style.display = 'none'; }, 300);
         }
         if (document.readyState === 'interactive' || document.readyState === 'complete') {
-            setTimeout(dismissLoader, 100);
+            dismissLoader();
         } else {
-            document.addEventListener('DOMContentLoaded', function() {
-                setTimeout(dismissLoader, 100);
-            });
+            document.addEventListener('DOMContentLoaded', dismissLoader);
             window.addEventListener('load', dismissLoader);
-            // Fast failsafe: max 600ms loader so user never waits
-            setTimeout(dismissLoader, 600);
+            setTimeout(dismissLoader, 350);
         }
+    })();
+
+    // Sync mobile theme toggle with desktop toggle
+    (function() {
+        var mobileBtn = document.querySelector('.js-mobile-theme-toggle');
+        var mobileIcon = document.querySelector('.js-mobile-theme-icon');
+        function syncMobileIcon() {
+            if (!mobileIcon) return;
+            var isLight = document.documentElement.classList.contains('light-theme') || document.body.classList.contains('light-theme');
+            mobileIcon.className = (isLight ? 'fas fa-sun' : 'fas fa-moon') + ' js-mobile-theme-icon';
+            mobileIcon.style.color = isLight ? '#f59e0b' : '';
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            syncMobileIcon();
+            var desktopBtn = document.getElementById('theme-toggle');
+            if (desktopBtn) {
+                desktopBtn.addEventListener('click', function() {
+                    setTimeout(syncMobileIcon, 10);
+                });
+            }
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (desktopBtn) {
+                        desktopBtn.click();
+                    } else {
+                        var isLight = document.documentElement.classList.contains('light-theme');
+                        var next = isLight ? 'dark' : 'light';
+                        localStorage.setItem('theme', next);
+                        document.documentElement.classList.toggle('light-theme', next === 'light');
+                        document.body.classList.toggle('light-theme', next === 'light');
+                        document.documentElement.setAttribute('data-theme', next);
+                        syncMobileIcon();
+                    }
+                });
+            }
+        });
     })();
 
     // Mobile hamburger drawer
@@ -1109,6 +1303,202 @@ html, body {
     </script>
     
 {% include 'tracking_app/partials/ai_chat_widget.html' %}
+
+    <!-- ── VOICE COMMAND ENGINE (Cmd+J) FOR PUBLIC PAGES ── -->
+    <div id="voice-j-overlay" role="dialog" aria-modal="true" aria-label="Voice Command Navigation" style="display:none; position:fixed; inset:0; z-index:1000001; background:rgba(0,0,0,0.75); backdrop-filter:blur(8px); align-items:center; justify-content:center; flex-direction:column; gap:24px; padding:16px;">
+        <div id="voice-j-modal" style="background:linear-gradient(145deg,#0d1117,#131a24); border:1px solid rgba(0,229,255,0.28); border-radius:24px; padding:2.5rem 2rem; width:100%; max-width:520px; text-align:center; box-shadow:0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(0,229,255,0.12); position:relative; transform:scale(0.9); opacity:0; transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1);">
+            <button type="button" onclick="window.closeVoiceOverlay()" aria-label="Close voice command modal" style="position:absolute; top:14px; right:16px; background:none; border:none; color:rgba(255,255,255,0.5); font-size:1.5rem; cursor:pointer; line-height:1;">&times;</button>
+            <div style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:rgba(0,229,255,0.75); font-weight:700; margin-bottom:1.25rem;">&#8984; J &mdash; VOICE COMMAND</div>
+            <div id="voice-j-orb" onclick="window.toggleVoiceJ()" role="button" tabindex="0" aria-label="Toggle microphone listening" style="width:92px; height:92px; border-radius:50%; margin:0 auto 1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; position:relative; transition:all 0.3s; background:rgba(0,229,255,0.08); border:2px solid rgba(0,229,255,0.3);">
+                <i id="voice-j-icon" class="bx bx-microphone" style="font-size:2.5rem; color:#00e5ff; transition:all 0.3s;"></i>
+            </div>
+            <p id="voice-j-status" style="color:rgba(255,255,255,0.68); font-size:0.92rem; margin:0 0 0.5rem;">Click the mic or press <kbd style="background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.3); border-radius:4px; padding:2px 8px; font-family:monospace; color:#00e5ff; font-size:0.8rem;">&#8984; J</kbd> to speak a command</p>
+            <p id="voice-j-transcript" style="color:#00e5ff; font-size:1.05rem; font-weight:600; min-height:1.4rem; margin:0 0 0.75rem; font-style:italic;"></p>
+            <div id="voice-j-dest" style="display:none; background:rgba(0,255,136,0.08); border:1px solid rgba(0,255,136,0.25); border-radius:12px; padding:10px 20px; color:#00ff88; font-size:0.85rem; font-weight:600; margin-bottom:1rem;"></div>
+            <form id="voice-j-text-form" style="display:flex; gap:8px; margin-bottom:1.25rem;">
+                <input type="text" id="voice-j-text-input" placeholder="Or type a command (e.g. demo, pricing, blog, ats)..." style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:9px 12px; color:#fff; font-size:0.85rem; outline:none;">
+                <button type="submit" style="background:#00e5ff; color:#000; border:none; border-radius:10px; padding:0 16px; font-weight:700; font-size:0.85rem; cursor:pointer;">Go</button>
+            </form>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; text-align:left;">
+                <a href="{% url 'demo-booking' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"book a demo"</a>
+                <a href="{% url 'public-ats' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"open ATS suite"</a>
+                <a href="{% url 'public-crm' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"open CRM matrix"</a>
+                <a href="{% url 'public-ai' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"AI resume parsing"</a>
+                <a href="{% url 'public-blog' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"read articles"</a>
+                <a href="{% url 'login' %}" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 12px; font-size:0.78rem; color:rgba(255,255,255,0.75); text-decoration:none;">"sign in"</a>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function(){
+        var recog = null;
+        var isListening = false;
+        var isOverlayOpen = false;
+
+        var voiceRoutes = [
+            { phrases:['home','main page'], url:'{% url "home" %}', label:'Home' },
+            { phrases:['demo','book demo','book a demo'], url:'{% url "demo-booking" %}', label:'Book a Demo' },
+            { phrases:['qualify','founding','pricing'], url:'{% url "lead-qualification-form" %}', label:'See If You Qualify' },
+            { phrases:['ats','recruiting','candidates','interview'], url:'{% url "public-ats" %}', label:'ATS & Interview Suite' },
+            { phrases:['crm','sales','clients','outreach'], url:'{% url "public-crm" %}', label:'Client CRM Matrix' },
+            { phrases:['ai','resume','parsing','matching'], url:'{% url "public-ai" %}', label:'AI Resume Parsing' },
+            { phrases:['workflow','automation'], url:'{% url "public-workflow" %}', label:'Workflow Automation' },
+            { phrases:['telemetry','analytics','dashboard','bi'], url:'{% url "public-telemetry" %}', label:'Talent Telemetry' },
+            { phrases:['blog','articles','resources','insights'], url:'{% url "public-blog" %}', label:'Articles & Guides' },
+            { phrases:['story','founder','jai','vision'], url:'{% url "founder-story" %}', label:'Founder Story' },
+            { phrases:['login','sign in'], url:'{% url "login" %}', label:'Sign In' },
+            { phrases:['register','sign up','get started','pilot'], url:'{% url "register" %}', label:'Get Started' },
+            { phrases:['buying signals','radar','signal'], url:'{% url "sales-buying-radar" %}', label:'Strategic Insight Engine' },
+            { phrases:['inbox','mail'], url:'{% url "unified-inbox" %}', label:'Unified Inbox' },
+            { phrases:['it','helpdesk','tickets'], url:'{% url "it-helpdesk-list" %}', label:'IT Helpdesk' },
+            { phrases:['security','threat','soc'], url:'{% url "threat-dashboard" %}', label:'Security Dashboard' }
+        ];
+
+        function routeVoiceText(rawText) {
+            var lc = (rawText || '').trim().toLowerCase();
+            if (!lc) return;
+            for (var r = 0; r < voiceRoutes.length; r++) {
+                for (var p = 0; p < voiceRoutes[r].phrases.length; p++) {
+                    if (lc.includes(voiceRoutes[r].phrases[p])) {
+                        var route = voiceRoutes[r];
+                        stopVoice();
+                        showDest('Navigating to ' + route.label + '...');
+                        setTimeout(function(u){ window.location.href = u; }, 450, route.url);
+                        return;
+                    }
+                }
+            }
+            stopVoice();
+            setStatus('Opening Command Palette for "' + rawText.trim() + '"...');
+            var input = document.getElementById('cmd-k-input');
+            if (input && window.toggleCmdK) {
+                window.closeVoiceOverlay();
+                window.toggleCmdK();
+                input.value = rawText.trim();
+                input.dispatchEvent(new Event('input'));
+            }
+        }
+
+        window.openVoiceOverlay = function() {
+            var overlay = document.getElementById('voice-j-overlay');
+            var modal = document.getElementById('voice-j-modal');
+            if (!overlay || !modal) return;
+            overlay.style.display = 'flex';
+            isOverlayOpen = true;
+            requestAnimationFrame(function(){
+                modal.style.transform = 'scale(1)';
+                modal.style.opacity = '1';
+            });
+            var textInput = document.getElementById('voice-j-text-input');
+            if (textInput) textInput.focus();
+            var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                setStatus('Voice input uses Chrome/Edge Speech API — type a command or click a shortcut below.');
+            }
+        };
+
+        window.closeVoiceOverlay = function() {
+            stopVoice();
+            var overlay = document.getElementById('voice-j-overlay');
+            var modal = document.getElementById('voice-j-modal');
+            if (!overlay || !modal) return;
+            modal.style.transform = 'scale(0.9)';
+            modal.style.opacity = '0';
+            setTimeout(function(){ overlay.style.display = 'none'; }, 200);
+            isOverlayOpen = false;
+            setTranscript('');
+            showDest(null);
+            setStatus('Click the mic or press &#8984; J to speak a command');
+        };
+
+        window.toggleVoiceJ = function() {
+            if (isListening) stopVoice();
+            else startVoice();
+        };
+
+        window.toggleVoiceCommand = function() {
+            if (isOverlayOpen) window.closeVoiceOverlay();
+            else window.openVoiceOverlay();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === 'j' || e.code === 'KeyJ')) {
+                e.preventDefault();
+                window.toggleVoiceCommand();
+            }
+            if (e.key === 'Escape' && isOverlayOpen) {
+                window.closeVoiceOverlay();
+            }
+        });
+
+        var overlayEl = document.getElementById('voice-j-overlay');
+        if (overlayEl) {
+            overlayEl.addEventListener('click', function(e) {
+                if (e.target === overlayEl) window.closeVoiceOverlay();
+            });
+        }
+        var textForm = document.getElementById('voice-j-text-form');
+        if (textForm) {
+            textForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var textInput = document.getElementById('voice-j-text-input');
+                if (textInput && textInput.value.trim()) {
+                    setTranscript(textInput.value.trim());
+                    routeVoiceText(textInput.value.trim());
+                }
+            });
+        }
+
+        function startVoice() {
+            var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                setStatus('Speech recognition is unavailable in this browser — type a command or pick a shortcut below.');
+                return;
+            }
+            if (isListening) return;
+            recog = new SpeechRec();
+            recog.lang = 'en-US';
+            recog.interimResults = true;
+            recog.continuous = false;
+            isListening = true;
+            setStatus('<span style="color:#00e5ff; font-weight:700;">Listening...</span> speak your command now');
+            recog.onresult = function(e) {
+                var finalText = '', interimText = '';
+                for (var i = e.resultIndex; i < e.results.length; i++) {
+                    if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+                    else interimText += e.results[i][0].transcript;
+                }
+                setTranscript(finalText || interimText);
+                if (finalText) routeVoiceText(finalText);
+            };
+            recog.onerror = function(ev) {
+                setStatus(ev.error === 'not-allowed' ? 'Microphone access denied. Use the command box below.' : 'Voice error: ' + ev.error);
+                stopVoice();
+            };
+            recog.onend = function() { if (isListening) stopVoice(); };
+            recog.start();
+        }
+
+        function stopVoice() {
+            isListening = false;
+            if (recog) { try { recog.abort(); } catch(x){} recog = null; }
+        }
+        function setStatus(msg) {
+            var el = document.getElementById('voice-j-status');
+            if (el) el.innerHTML = msg;
+        }
+        function setTranscript(msg) {
+            var el = document.getElementById('voice-j-transcript');
+            if (el) el.innerText = msg || '';
+        }
+        function showDest(msg) {
+            var el = document.getElementById('voice-j-dest');
+            if (!el) return;
+            if (msg) { el.innerText = msg; el.style.display = 'block'; }
+            else { el.style.display = 'none'; }
+        }
+    })();
+    </script>
 
 </body>
 </html>

@@ -1,0 +1,20 @@
+<style>
+    .feature-list { list-style: none; margin-top: 16px; padding: 0; }
+    .feature-list li { display: flex; gap: 12px; margin-bottom: 12px; font-size: 0.95rem; color: var(--text-gray); }
+    .feature-list li i { color: var(--primary); font-size: 1.4rem; margin-top: 2px; flex-shrink: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .huge-title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; color: var(--text-white); margin-bottom: 24px; line-height: 1.1; font-weight: 800; }
+    .sub-tag { color: var(--primary); font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: block; }
+    .highlight-box { background: rgba(0, 229, 255, 0.05); border-left: 3px solid var(--primary); padding: 24px; margin: 24px 0; border-radius: 0 8px 8px 0; }
+    .subpage-header { padding-top: 84px !important; }
+    .text-primary { color: var(--primary); }
+    .mb-xl { margin-bottom: 64px; }
+    .text-2xl { font-size: 1.6rem; font-weight: 700; }
+    .text-lg { font-size: 1.15rem; font-weight: 700; }
+    .text-center { text-align: center; }
+    @media (max-width: 900px) {
+        .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 28px; }
+        .subpage-header { padding-top: 48px !important; }
+    }
+</style>

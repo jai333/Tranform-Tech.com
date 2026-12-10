@@ -21,12 +21,22 @@ from django.conf.urls.static import static
 from django.http import HttpResponse
 from django.views.generic import TemplateView
 
+_FAVICON_PATH = settings.BASE_DIR / 'tracking_app' / 'static' / 'images' / 'transform_tech_logo.svg'
+_FAVICON_SVG = _FAVICON_PATH.read_bytes() if _FAVICON_PATH.exists() else b''
+
+
+def favicon_view(request):
+    resp = HttpResponse(_FAVICON_SVG, content_type='image/svg+xml')
+    resp['Cache-Control'] = 'public, max-age=86400'
+    return resp
+
 # ── Custom error handlers ────────────────────────────────────────────────────
 handler404 = 'tracking_app.views.error_404'
 handler500 = 'tracking_app.views.error_500'
 handler403 = 'tracking_app.views.error_403'
 
 urlpatterns = [
+    path('favicon.ico', favicon_view, name='favicon'),
     path('admin/', admin.site.urls),
     path('api/v1/', include('tracking_app.api_urls')),
     path('accounts/', include('allauth.urls')),
