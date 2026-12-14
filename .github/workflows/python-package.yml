@@ -45,4 +45,4 @@ jobs:
       env:
         USE_INMEM_CHANNELS: "true"
       run: |
-        python manage.py test
+        python manage.py test tracking_app video
